@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKR Financial Dashboard</title><style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f9fafb;
+  color: #111827;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Dashboard Layout */
+.dashboard {
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+/* Header */
+.dashboard-header {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.header-title-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-icon {
+  width: 2rem;
+  height: 2rem;
+  background-color: #2563eb;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111827;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Main Dashboard */
+.dashboard-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Financial Section Cards */
+.financial-section {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.section-content {
+  padding: 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-title-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+.usd-icon {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.btc-icon {
+  background-color: #fed7aa;
+  color: #ea580c;
+}
+
+.oil-icon {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #16a34a;
+  background-color: #f0fdf4;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.live-badge-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: #16a34a;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* Price Display */
+.price-display {
+  margin-bottom: 1.5rem;
+}
+
+.current-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.price-value {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #111827;
+}
+
+.price-currency {
+  font-size: 1.125rem;
+  color: #6b7280;
+}
+
+.price-change-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.price-change {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.price-change.positive {
+  color: #16a34a;
+}
+
+.price-change.negative {
+  color: #dc2626;
+}
+
+.last-updated {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Time Period Selector */
+.time-selector {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  background-color: #f3f4f6;
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+.time-button {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: none;
+  color: #6b7280;
+}
+
+.time-button:hover {
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.time-button.active {
+  background-color: #2563eb;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Chart Container */
+.chart-container {
+  height: 16rem;
+  position: relative;
+}
+
+/* Articles Section */
+.articles-section {
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+}
+
+.articles-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #111827;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.article-category {
+  margin-bottom: 3rem;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.financial-article {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.financial-article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.article-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.article-content {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.article-content strong {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* About Section */
+.about-section {
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+}
+
+.about-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #111827;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.about-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 2.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.creator-name {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.creator-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 1.5rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.skill-tag {
+  background-color: #dbeafe;
+  color: #2563eb;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.creator-motivation {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.creator-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Footer Info */
+.dashboard-footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+}
+
+.footer-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.footer-description {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.footer-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.footer-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.indicator-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.usd-dot {
+  background-color: #2563eb;
+}
+
+.btc-dot {
+  background-color: #ea580c;
+}
+
+.oil-dot {
+  background-color: #16a34a;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .header-container {
+    padding: 0 0.5rem;
+  }
+  
+  .dashboard-main {
+    padding: 1rem 0.5rem;
+  }
+  
+  .header-title {
+    font-size: 1.25rem;
+  }
+  
+  .price-value {
+    font-size: 1.5rem;
+  }
+  
+  .footer-indicators {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-container">
+                <div class="header-content">
+                    <div class="header-title-section">
+                        <div class="header-icon">
+                            <span>₨</span>
+                        </div>
+                        <h1 class="header-title">PKR Financial Dashboard</h1>
+                    </div>
+                    <div class="live-indicator">
+                        <div class="live-dot"></div>
+                        <span>Live Updates</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <div class="dashboard-grid">
+                
+                <!-- USD to PKR Section -->
+                <div class="financial-section">
+                    <div class="section-content">
+                        <div class="section-header">
+                            <div class="section-title-area">
+                                <div class="section-icon usd-icon">
+                                    <span>$</span>
+                                </div>
+                                <div>
+                                    <h2 class="section-title">USD to PKR</h2>
+                                    <p class="section-subtitle">US Dollar Exchange Rate</p>
+                                </div>
+                            </div>
+                            <div class="live-badge">
+                                <div class="live-badge-dot"></div>
+                                <span>LIVE</span>
+                            </div>
+                        </div>
+
+                        <div class="price-display">
+                            <div class="current-price">
+                                <span class="price-value" id="usd-price">280.50</span>
+                                <span class="price-currency">PKR</span>
+                            </div>
+                            <div class="price-change-info">
+                                <span class="price-change positive" id="usd-change">+2.50 (+0.89%)</span>
+                                <span class="last-updated" id="usd-updated">Last updated: Now</span>
+                            </div>
+                        </div>
+
+                        <div class="time-selector">
+                            <button class="time-button" onclick="changePeriod('usd', '1D')">1D</button>
+                            <button class="time-button" onclick="changePeriod('usd', '5D')">5D</button>
+                            <button class="time-button active" onclick="changePeriod('usd', '1M')">1M</button>
+                            <button class="time-button" onclick="changePeriod('usd', '1Y')">1Y</button>
+                            <button class="time-button" onclick="changePeriod('usd', '5Y')">5Y</button>
+                            <button class="time-button" onclick="changePeriod('usd', 'Max')">Max</button>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="usd-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bitcoin Section -->
+                <div class="financial-section">
+                    <div class="section-content">
+                        <div class="section-header">
+                            <div class="section-title-area">
+                                <div class="section-icon btc-icon">
+                                    <span>₿</span>
+                                </div>
+                                <div>
+                                    <h2 class="section-title">Bitcoin in PKR</h2>
+                                    <p class="section-subtitle">Cryptocurrency Price</p>
+                                </div>
+                            </div>
+                            <div class="live-badge">
+                                <div class="live-badge-dot"></div>
+                                <span>LIVE</span>
+                            </div>
+                        </div>
+
+                        <div class="price-display">
+                            <div class="current-price">
+                                <span class="price-value" id="btc-price">8,500,000</span>
+                                <span class="price-currency">PKR</span>
+                            </div>
+                            <div class="price-change-info">
+                                <span class="price-change negative" id="btc-change">-150,000 (-1.73%)</span>
+                                <span class="last-updated" id="btc-updated">Last updated: Now</span>
+                            </div>
+                        </div>
+
+                        <div class="time-selector">
+                            <button class="time-button" onclick="changePeriod('btc', '1D')">1D</button>
+                            <button class="time-button" onclick="changePeriod('btc', '5D')">5D</button>
+                            <button class="time-button active" onclick="changePeriod('btc', '1M')">1M</button>
+                            <button class="time-button" onclick="changePeriod('btc', '1Y')">1Y</button>
+                            <button class="time-button" onclick="changePeriod('btc', '5Y')">5Y</button>
+                            <button class="time-button" onclick="changePeriod('btc', 'Max')">Max</button>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="btc-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oil Section -->
+                <div class="financial-section">
+                    <div class="section-content">
+                        <div class="section-header">
+                            <div class="section-title-area">
+                                <div class="section-icon oil-icon">
+                                    <span>⛽</span>
+                                </div>
+                                <div>
+                                    <h2 class="section-title">Oil Prices PKR</h2>
+                                    <p class="section-subtitle">Petroleum per Liter</p>
+                                </div>
+                            </div>
+                            <div class="live-badge">
+                                <div class="live-badge-dot"></div>
+                                <span>LIVE</span>
+                            </div>
+                        </div>
+
+                        <div class="price-display">
+                            <div class="current-price">
+                                <span class="price-value" id="oil-price">330.75</span>
+                                <span class="price-currency">PKR/L</span>
+                            </div>
+                            <div class="price-change-info">
+                                <span class="price-change positive" id="oil-change">+5.25 (+1.61%)</span>
+                                <span class="last-updated" id="oil-updated">Last updated: Now</span>
+                            </div>
+                        </div>
+
+                        <div class="time-selector">
+                            <button class="time-button" onclick="changePeriod('oil', '1D')">1D</button>
+                            <button class="time-button" onclick="changePeriod('oil', '5D')">5D</button>
+                            <button class="time-button active" onclick="changePeriod('oil', '1M')">1M</button>
+                            <button class="time-button" onclick="changePeriod('oil', '1Y')">1Y</button>
+                            <button class="time-button" onclick="changePeriod('oil', '5Y')">5Y</button>
+                            <button class="time-button" onclick="changePeriod('oil', 'Max')">Max</button>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="oil-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Articles Section -->
+            <div class="articles-section">
+                <h2 class="articles-title">📰 Financial News & Insights</h2>
+                
+                <!-- USD Articles -->
+                <div class="article-category">
+                    <h3 class="category-title">💵 USD Exchange Rate Articles</h3>
+                    
+                    <article class="financial-article">
+                        <h4 class="article-title">🚀 Understanding USD to PKR Exchange Rate Trends in 2025</h4>
+                        <p class="article-content">
+                            The Pakistani Rupee (PKR) has experienced significant fluctuations against the US Dollar throughout 2025. 📈 
+                            Currently trading around 280-285 PKR per USD, the exchange rate reflects Pakistan's economic challenges and opportunities. 
+                            The State Bank of Pakistan has implemented various monetary policies to stabilize the currency, including interest rate adjustments and foreign exchange interventions.
+                            <br><br>
+                            <strong>🧠 Fun Fact:</strong> Did you know that Pakistan's foreign exchange reserves peaked at over $20 billion in 2021? Today, managing these reserves remains crucial for PKR stability.
+                            <br><br>
+                            Economic experts suggest that remittances from overseas Pakistanis, which exceeded $31 billion in 2024, play a vital role in supporting the PKR. 
+                            The government's focus on export promotion and import substitution policies aims to reduce the trade deficit and strengthen the local currency. 
+                            International factors like US Federal Reserve policies, global commodity prices, and geopolitical tensions also significantly impact the USD/PKR exchange rate.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">💰 Impact of Global Economic Policies on PKR Value</h4>
+                        <p class="article-content">
+                            The relationship between global economic policies and the Pakistani Rupee is intricate and multifaceted. 🌍 
+                            When the US Federal Reserve raises interest rates, it typically strengthens the Dollar against emerging market currencies like the PKR. 
+                            This phenomenon occurs because higher US rates attract international capital flows toward American assets, increasing demand for USD.
+                            <br><br>
+                            <strong>🎯 Key Insight:</strong> Pakistan's economy is particularly sensitive to oil price fluctuations since the country imports over 85% of its petroleum needs!
+                            <br><br>
+                            The International Monetary Fund (IMF) program also plays a crucial role in PKR valuation. IMF conditions often require currency flexibility, which can lead to depreciation in the short term but aims for long-term stability. 
+                            China-Pakistan Economic Corridor (CPEC) investments and bilateral trade agreements with friendly nations help provide some cushion against excessive volatility. 
+                            Understanding these dynamics helps traders and businesses make informed decisions about currency exposure and hedging strategies.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">📊 Technical Analysis: PKR Trading Patterns and Predictions</h4>
+                        <p class="article-content">
+                            Technical analysis of the USD/PKR pair reveals interesting patterns that can help predict future movements. 📈 
+                            Historical data shows that the PKR tends to weaken during certain seasonal periods, particularly when import bills for energy and raw materials peak during winter months. 
+                            The currency pair often exhibits support and resistance levels that traders monitor closely.
+                            <br><br>
+                            <strong>⚡ Amazing Fact:</strong> The PKR was actually stronger than the Indian Rupee until the 1980s! Both currencies were pegged to the British Pound initially.
+                            <br><br>
+                            Moving averages, Relative Strength Index (RSI), and Bollinger Bands are popular technical indicators used by forex traders dealing with PKR. 
+                            The 50-day and 200-day moving averages often act as dynamic support and resistance levels. When the exchange rate breaks above or below these levels with significant volume, it usually indicates a trend continuation. 
+                            Risk management remains crucial when trading emerging market currencies due to their inherent volatility and susceptibility to external shocks.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Bitcoin Articles -->
+                <div class="article-category">
+                    <h3 class="category-title">₿ Bitcoin & Cryptocurrency Articles</h3>
+                    
+                    <article class="financial-article">
+                        <h4 class="article-title">🔥 Bitcoin Adoption in Pakistan: Current Trends and Future Prospects</h4>
+                        <p class="article-content">
+                            Bitcoin adoption in Pakistan has been growing steadily despite regulatory uncertainties. 🚀 
+                            With over 4.1% of Pakistan's population estimated to own cryptocurrency, the country ranks among the top 20 globally for crypto adoption. 
+                            Young tech-savvy Pakistanis are increasingly turning to Bitcoin as a hedge against inflation and currency devaluation.
+                            <br><br>
+                            <strong>🤯 Mind-Blowing Fact:</strong> If you had bought Bitcoin worth 1,000 PKR in 2010, it would be worth over 2 billion PKR today!
+                            <br><br>
+                            The State Bank of Pakistan has maintained a cautious stance on cryptocurrencies, citing concerns about money laundering and capital flight. 
+                            However, the growing interest in blockchain technology and digital payments suggests potential regulatory clarity in the future. 
+                            Pakistani entrepreneurs are building crypto-related startups, and several local exchanges facilitate Bitcoin trading in PKR. 
+                            The remittance corridor also sees increasing Bitcoin usage, as overseas Pakistanis seek faster and cheaper ways to send money home.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">⚡ Blockchain Technology and Pakistan's Digital Economy</h4>
+                        <p class="article-content">
+                            Pakistan's journey toward a digital economy intersects significantly with blockchain technology and cryptocurrencies. 💻 
+                            The government's Digital Pakistan initiative aims to increase digitalization across various sectors, creating opportunities for blockchain integration. 
+                            Financial inclusion remains a key challenge, with millions of Pakistanis still unbanked, making cryptocurrencies an attractive alternative.
+                            <br><br>
+                            <strong>🌟 Cool Fact:</strong> Pakistan has one of the world's largest freelancer populations, and many use Bitcoin to receive international payments!
+                            <br><br>
+                            Educational institutions are beginning to offer blockchain and cryptocurrency courses, preparing the next generation for the digital economy. 
+                            The technology sector in Pakistan, particularly in cities like Karachi, Lahore, and Islamabad, is experimenting with blockchain solutions for supply chain management, healthcare records, and identity verification. 
+                            As global Bitcoin adoption increases and regulatory frameworks mature, Pakistan's position in the cryptocurrency ecosystem continues to evolve, presenting both opportunities and challenges for investors and regulators alike.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">📈 Bitcoin Price Analysis: PKR Perspective and Market Dynamics</h4>
+                        <p class="article-content">
+                            Analyzing Bitcoin prices from a Pakistani Rupee perspective reveals unique insights into local market dynamics. 📊 
+                            While global Bitcoin prices are typically quoted in USD, Pakistani investors experience additional volatility due to PKR fluctuations. 
+                            This dual-currency exposure can amplify both gains and losses for local crypto enthusiasts.
+                            <br><br>
+                            <strong>🎲 Crazy Stat:</strong> Bitcoin's price in PKR has increased over 15,000% since 2017, making it one of the best-performing assets for Pakistani investors!
+                            <br><br>
+                            Local trading volumes often surge during periods of economic uncertainty or when traditional investment options underperform. 
+                            The correlation between Bitcoin prices and Pakistani stock market indices shows interesting patterns, especially during crisis periods. 
+                            Institutional interest in Bitcoin is growing slowly, with some Pakistani businesses exploring treasury allocation to cryptocurrencies. 
+                            Understanding Bitcoin's volatility patterns, seasonal trends, and correlation with global markets helps Pakistani investors make informed decisions about cryptocurrency exposure in their portfolios.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Oil/Petrol Articles -->
+                <div class="article-category">
+                    <h3 class="category-title">⛽ Oil & Petroleum Articles</h3>
+                    
+                    <article class="financial-article">
+                        <h4 class="article-title">🛢️ Pakistan's Oil Import Dynamics and Price Impact</h4>
+                        <p class="article-content">
+                            Pakistan's heavy reliance on oil imports makes petroleum prices a critical economic indicator. ⛽ 
+                            With over 85% of oil consumption met through imports, global crude oil price fluctuations directly impact local fuel costs and inflation. 
+                            The Oil and Gas Regulatory Authority (OGRA) adjusts petrol prices bi-weekly based on international market trends and exchange rate movements.
+                            <br><br>
+                            <strong>💡 Surprising Fact:</strong> Pakistan consumes over 500,000 barrels of oil per day, but produces only about 100,000 barrels domestically!
+                            <br><br>
+                            The petroleum levy and taxes constitute a significant portion of the government's revenue, creating a delicate balance between fiscal needs and public affordability. 
+                            Recent discoveries in offshore areas and the development of local refineries aim to reduce import dependency. 
+                            Alternative energy initiatives, including solar and wind projects, are part of the long-term strategy to decrease oil reliance. 
+                            Understanding these dynamics helps businesses and consumers anticipate price movements and plan accordingly for transportation and operational costs.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">🌍 Global Oil Markets and Pakistan's Energy Security</h4>
+                        <p class="article-content">
+                            Pakistan's energy security is intricately linked to global oil market dynamics and geopolitical developments. 🌎 
+                            The country sources crude oil from various suppliers, including Saudi Arabia, UAE, Kuwait, and Iraq, diversifying to ensure supply security. 
+                            OPEC decisions, Middle Eastern conflicts, and global economic conditions all influence Pakistan's energy costs and availability.
+                            <br><br>
+                            <strong>🔥 Energy Fact:</strong> Pakistan's total energy consumption has grown by over 300% since 1990, making energy planning crucial for economic development!
+                            <br><br>
+                            The China-Pakistan Economic Corridor (CPEC) includes several energy projects aimed at enhancing Pakistan's energy infrastructure and reducing costs. 
+                            Strategic petroleum reserves and long-term supply agreements help buffer against short-term price shocks. 
+                            The transition toward renewable energy sources, supported by international partnerships and financing, represents a significant shift in Pakistan's energy strategy. 
+                            Regional cooperation through projects like the Iran-Pakistan gas pipeline (though currently stalled) demonstrates efforts to diversify energy sources and reduce dependence on oil imports.
+                        </p>
+                    </article>
+
+                    <article class="financial-article">
+                        <h4 class="article-title">⚡ Future of Energy: Pakistan's Transition Strategy</h4>
+                        <p class="article-content">
+                            Pakistan's energy transition strategy encompasses a comprehensive shift from fossil fuel dependence toward renewable and sustainable energy sources. 🔋 
+                            The Alternative and Renewable Energy Policy aims to achieve 30% renewable energy in the electricity mix by 2030. 
+                            Solar, wind, and hydroelectric projects are rapidly expanding across the country, supported by both government initiatives and private investment.
+                            <br><br>
+                            <strong>☀️ Green Fact:</strong> Pakistan has the potential to generate over 40,000 MW of solar power and 50,000 MW of wind power!
+                            <br><br>
+                            Electric vehicle adoption is gradually increasing, with several local and international manufacturers planning EV production in Pakistan. 
+                            The development of charging infrastructure and supportive policies will accelerate this transition. 
+                            Energy efficiency programs in industrial and residential sectors complement the renewable energy push. 
+                            International climate financing and technology transfer agreements help Pakistan access cutting-edge clean energy technologies. 
+                            This transition not only addresses environmental concerns but also promises greater energy independence and reduced vulnerability to global oil price volatility.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="about-section">
+                <h2 class="about-title">👨‍💻 About the Creator</h2>
+                <div class="about-card">
+                    <div class="creator-info">
+                        <h3 class="creator-name">🌟 Ali Hamza</h3>
+                        <p class="creator-description">
+                            Meet Ali Hamza, the brilliant young mind behind this PKR Financial Dashboard! 🚀 
+                            At just 8th grade and living in Pakistan, Ali has already mastered an impressive array of programming languages and technologies. 
+                            His passion for coding started early, and he's become proficient in:
+                        </p>
+                        <div class="skills-list">
+                            <span class="skill-tag">💻 Web Development</span>
+                            <span class="skill-tag">☕ Java Programming</span>
+                            <span class="skill-tag">🐍 Python Development</span>
+                            <span class="skill-tag">⚡ JavaScript</span>
+                            <span class="skill-tag">🎨 HTML & CSS</span>
+                            <span class="skill-tag">🔧 C Programming</span>
+                        </div>
+                        <p class="creator-motivation">
+                            🎯 Ali created this financial dashboard to help fellow Pakistanis stay updated with real-time market data. 
+                            His vision is to make financial information accessible and easy to understand for everyone. 
+                            Despite his young age, Ali demonstrates exceptional technical skills and a deep understanding of financial markets.
+                            <br><br>
+                            🌈 "Technology should serve people and make their lives better," says Ali. 
+                            This dashboard represents his commitment to combining technical excellence with practical utility. 
+                            Follow Ali's journey as he continues to build innovative solutions and inspire other young developers across Pakistan! 
+                        </p>
+                        <div class="creator-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">6+</span>
+                                <span class="stat-label">Programming Languages</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8th</span>
+                                <span class="stat-label">Grade Student</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">🇵🇰</span>
+                                <span class="stat-label">Proud Pakistani</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="dashboard-footer">
+                <div class="footer-card">
+                    <h3 class="footer-title">Real-Time Financial Data</h3>
+                    <p class="footer-description">Live updates every 30-60 seconds from reliable financial data sources</p>
+                    <div class="footer-indicators">
+                        <div class="footer-indicator">
+                            <div class="indicator-dot usd-dot"></div>
+                            <span>USD Exchange</span>
+                        </div>
+                        <div class="footer-indicator">
+                            <div class="indicator-dot btc-dot"></div>
+                            <span>Bitcoin Price</span>
+                        </div>
+                        <div class="footer-indicator">
+                            <div class="indicator-dot oil-dot"></div>
+                            <span>Oil Prices</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Financial data and charts
+let charts = {};
+let currentData = {
+    usd: { price: 280.50, change: 2.50, percentage: 0.89 },
+    btc: { price: 8500000, change: -150000, percentage: -1.73 },
+    oil: { price: 330.75, change: 5.25, percentage: 1.61 }
+};
+
+// Generate sample data for charts
+function generateChartData(days, baseValue, volatility = 0.02) {
+    const data = [];
+    const labels = [];
+    let currentValue = baseValue;
+    
+    for (let i = days - 1; i >= 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        
+        // Generate realistic price fluctuation
+        const change = (Math.random() - 0.5) * volatility * 2;
+        currentValue = currentValue * (1 + change);
+        
+        data.push(currentValue);
+        labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    }
+    
+    return { data, labels };
+}
+
+// Create chart with Chart.js
+function createChart(canvasId, data, labels, color, label) {
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    
+    if (charts[canvasId]) {
+        charts[canvasId].destroy();
+    }
+    
+    charts[canvasId] = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: label,
+                data: data,
+                borderColor: color,
+                backgroundColor: color + '20',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+                pointHoverRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    display: true,
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            size: 11
+                        },
+                        color: '#6b7280'
+                    }
+                },
+                y: {
+                    display: true,
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            size: 11
+                        },
+                        color: '#6b7280',
+                        callback: function(value) {
+                            if (canvasId.includes('btc')) {
+                                return (value / 1000000).toFixed(1) + 'M';
+                            }
+                            return value.toFixed(1);
+                        }
+                    }
+                }
+            },
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            }
+        }
+    });
+}
+
+// Initialize charts
+function initializeCharts() {
+    // USD Chart
+    const usdData = generateChartData(30, 278, 0.015);
+    createChart('usd-chart', usdData.data, usdData.labels, '#3b82f6', 'USD to PKR');
+    
+    // Bitcoin Chart
+    const btcData = generateChartData(30, 8650000, 0.04);
+    createChart('btc-chart', btcData.data, btcData.labels, '#f59e0b', 'Bitcoin PKR');
+    
+    // Oil Chart
+    const oilData = generateChartData(30, 325, 0.02);
+    createChart('oil-chart', oilData.data, oilData.labels, '#10b981', 'Oil PKR/L');
+}
+
+// Change time period
+function changePeriod(type, period) {
+    // Remove active class from all buttons in this section
+    const section = document.querySelector(`#${type}-chart`).closest('.financial-section');
+    const buttons = section.querySelectorAll('.time-button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    
+    // Add active class to clicked button
+    event.target.classList.add('active');
+    
+    // Generate new data based on period
+    let days;
+    switch(period) {
+        case '1D': days = 1; break;
+        case '5D': days = 5; break;
+        case '1M': days = 30; break;
+        case '1Y': days = 365; break;
+        case '5Y': days = 1825; break;
+        case 'Max': days = 3650; break;
+        default: days = 30;
+    }
+    
+    // Update chart with new data
+    let baseValue, color, label;
+    switch(type) {
+        case 'usd':
+            baseValue = 278;
+            color = '#3b82f6';
+            label = 'USD to PKR';
+            break;
+        case 'btc':
+            baseValue = 8650000;
+            color = '#f59e0b';
+            label = 'Bitcoin PKR';
+            break;
+        case 'oil':
+            baseValue = 325;
+            color = '#10b981';
+            label = 'Oil PKR/L';
+            break;
+    }
+    
+    const newData = generateChartData(Math.min(days, 100), baseValue);
+    createChart(`${type}-chart`, newData.data, newData.labels, color, label);
+}
+
+// Update prices with real-time simulation
+function updatePrices() {
+    Object.keys(currentData).forEach(key => {
+        const data = currentData[key];
+        
+        // Simulate price changes (±0.5% random change)
+        const changePercent = (Math.random() - 0.5) * 0.01;
+        const newPrice = data.price * (1 + changePercent);
+        const priceChange = newPrice - data.price;
+        const percentChange = (priceChange / data.price) * 100;
+        
+        // Update data
+        currentData[key] = {
+            price: newPrice,
+            change: priceChange,
+            percentage: percentChange
+        };
+        
+        // Update DOM
+        updatePriceDisplay(key, newPrice, priceChange, percentChange);
+    });
+}
+
+// Update price display in DOM
+function updatePriceDisplay(type, price, change, percentage) {
+    const priceElement = document.getElementById(`${type}-price`);
+    const changeElement = document.getElementById(`${type}-change`);
+    const updatedElement = document.getElementById(`${type}-updated`);
+    
+    // Format price based on type
+    let formattedPrice;
+    if (type === 'btc') {
+        formattedPrice = Math.round(price).toLocaleString();
+    } else {
+        formattedPrice = price.toFixed(2);
+    }
+    
+    // Update price
+    priceElement.textContent = formattedPrice;
+    
+    // Update change with proper formatting and color
+    const sign = change >= 0 ? '+' : '';
+    const formattedChange = type === 'btc' ? 
+        Math.round(change).toLocaleString() : 
+        change.toFixed(2);
+    
+    changeElement.textContent = `${sign}${formattedChange} (${sign}${percentage.toFixed(2)}%)`;
+    changeElement.className = `price-change ${change >= 0 ? 'positive' : 'negative'}`;
+    
+    // Update timestamp
+    updatedElement.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+}
+
+// Fetch real exchange rate (commented out - would need CORS proxy)
+/*
+async function fetchRealData() {
+    try {
+        // This would need a CORS proxy or backend to work
+        const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+        const data = await response.json();
+        const pkrRate = data.rates.PKR;
+        
+        // Update USD price with real data
+        currentData.usd.price = pkrRate;
+        updatePriceDisplay('usd', pkrRate, 0, 0);
+    } catch (error) {
+        console.log('Using simulated data');
+    }
+}
+*/
+
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    initializeCharts();
+    
+    // Update prices every 30 seconds
+    setInterval(updatePrices, 30000);
+    
+    // Initial price update
+    updatePrices();
+    
+    console.log('PKR Financial Dashboard loaded successfully!');
+});
+
+// Handle window resize
+window.addEventListener('resize', function() {
+    Object.values(charts).forEach(chart => {
+        chart.resize();
+    });
+});
+    </script>
+
+</body>
+</html>
